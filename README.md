@@ -13,8 +13,8 @@ Bowire protocol plugin for Rheinmetall's **[TacticalAPI](https://github.com/Rhei
 - **Every upstream service** — `Situation` (situational-awareness objects), `OwnPose` (the reporting platform's own position) and `BlueForceTracking` (friendly participants reporting themselves). Which services exist is a one-line list in the plugin, so an upstream addition lands in discovery, invoke, streaming and mock replay at once rather than service by service.
 - **Drop-in protocol tab** — once installed, Bowire shows a `TacticalAPI` tab next to gRPC / REST / SignalR. Connect via `bowire --url tacticalapi@<host:port>`.
 - **Server-streaming aware** — each service has a `Subscribe…` pump (`SubscribeSituationObjectEvents`, `SubscribePositionChangedEvents`, `SubscribeBlueForceEvents`); the plugin surfaces them as streaming methods, not unary calls. Client-streaming and duplex aren't part of the TacticalAPI surface (no upstream RPC defines them) and the plugin rejects callers that try.
-- **A refusal is reported as one** — TacticalAPI says no with an ordinary gRPC `OK` whose `ResponseHeader` carries `success = false`. The plugin reads that header on every unary reply and every streamed frame and reports `tacticalapi:refused` with the server's wording in the response metadata, the way Rheinmetall's own reference client treats it.
-- **Both wires** — native gRPC over HTTP/2 by default, gRPC-Web over HTTP/1.1 on the `useGrpcWeb` setting (or the core's shared `__bowireGrpcTransport=web` marker). TacNet exposes both, on `:4267` and `:4268`.
+- **A refusal is reported as one** — TacticalAPI says no with an ordinary gRPC `OK` whose `ResponseHeader` carries `success = false`. The plugin reads that header on every unary reply and every streamed frame and reports `tacticalapi:refused` with the server's wording in the response metadata, the way The upstream reference client treats it.
+- **Both wires** — native gRPC over HTTP/2 by default, gRPC-Web over HTTP/1.1 on the `useGrpcWeb` setting (or the core's shared `__bowireGrpcTransport=web` marker). The reference server exposes both, on `:4267` and `:4268`.
 - **mTLS via the shared `__bowireMtls__` marker** — same auth profile that REST / gRPC / Kafka / AMQP read; PEM cert + key, passphrase for an encrypted key, optional CA for pinning, allow-self-signed. The legacy `_bowire:client-cert-pfx` / `_bowire:client-cert-password` / `_bowire:tls-skip-validation` keys stay supported for callers that pinned against the pre-1.0 vocabulary.
 - **Recordable and replayable** — every unary reply and every streamed frame is recorded with its wire bytes, so `bowire mock` serves a recorded session 1:1; the emitter replays a recording against a live server, over the transport it was captured on, and reports what the server refused.
 
@@ -30,7 +30,7 @@ The TacticalAPI `.proto` files at <https://github.com/Rheinmetall/tacticalapi> a
 
 If you need air-gapped builds, pre-populate `<repo-root>/artifacts/obj/Kuestenlogik.Bowire.Protocol.TacticalApi/<Configuration>/tacticalapi-protos/rheinmetall/tactical_api/v0/` with the ten `.proto` files yourself (same names as upstream) and the build target will short-circuit because `DownloadFile` skips unchanged files.
 
-The upstream pinned commit is [`58661c9c5de7db1b944a37f6ed05fe16c603cd0e`](https://github.com/Rheinmetall/tacticalapi/tree/58661c9c5de7db1b944a37f6ed05fe16c603cd0e/rheinmetall/tactical_api/v0). The pin will move to a released tag once Rheinmetall cuts one.
+The upstream pinned commit is [`58661c9c5de7db1b944a37f6ed05fe16c603cd0e`](https://github.com/Rheinmetall/tacticalapi/tree/58661c9c5de7db1b944a37f6ed05fe16c603cd0e/rheinmetall/tactical_api/v0). The pin will move to a released tag once upstream cuts one.
 
 ## Install
 
@@ -74,7 +74,7 @@ and its own pose), with the Bowire
 workbench embedded alongside it. `dotnet run`, open
 <http://localhost:5191/bowire>, and the TacticalAPI tab has live data to
 discover, invoke against, subscribe to and — for `OwnPose` and
-`BlueForceTracking` — write to, without a real Rheinmetall server in the
+`BlueForceTracking` — write to, without a real TacticalAPI server in the
 lab. See its [README](samples/Kuestenlogik.Bowire.Protocol.TacticalApi.Sample/README.md)
 for the scenario and the two writes worth driving by hand.
 
@@ -102,7 +102,7 @@ CI and a laptop run exactly the same pass.
 
 The bundled schema is fetched from a pinned git ref on
 [`Rheinmetall/tacticalapi`](https://github.com/Rheinmetall/tacticalapi)
-(the `<TacticalApiProtoRef>` property in the csproj). Rheinmetall
+(the `<TacticalApiProtoRef>` property in the csproj). Upstream
 publishes commits but no release tags as of 2026-09, so the ref is a
 commit SHA — the only reproducible option until a tag exists; when one
 does, the same property takes it. The weekly

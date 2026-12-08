@@ -580,7 +580,7 @@ public sealed class TacticalApiRoundTripE2ETests : IClassFixture<InProcessTactic
     [Fact]
     public async Task Invoke_reports_the_object_count_and_the_wire_size_in_the_metadata()
     {
-        // A live TacNet answers GetSituationObjects with thousands of objects
+        // A live TacticalAPI server answers GetSituationObjects with thousands of objects
         // in one JSON document. The count is on the result before the
         // workbench tries to render it.
         var plugin = new BowireTacticalApiProtocol();

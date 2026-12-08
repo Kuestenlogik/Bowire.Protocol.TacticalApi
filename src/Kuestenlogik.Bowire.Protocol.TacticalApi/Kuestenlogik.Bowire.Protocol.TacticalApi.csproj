@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <Description>Bowire protocol plugin for Rheinmetall's TacticalAPI — a gRPC interface for situational-awareness systems. Bundles the upstream service schema so users get typed discovery and invoke against any TacticalAPI server, even when gRPC Server Reflection is disabled. The TacticalAPI .proto files (EPL-2.0) are downloaded at build time from the upstream repository and never redistributed by this Apache-2.0 package — only the generated C# bindings ship.</Description>
+    <Description>Bowire protocol plugin for TacticalAPI — a gRPC interface for situational-awareness systems. Bundles the upstream service schema so users get typed discovery and invoke against any TacticalAPI server, even when gRPC Server Reflection is disabled. The TacticalAPI .proto files (EPL-2.0) are downloaded at build time from the upstream repository and never redistributed by this Apache-2.0 package — only the generated C# bindings ship.</Description>
     <PackageId>Kuestenlogik.Bowire.Protocol.TacticalApi</PackageId>
-    <PackageTags>bowire;bowire-plugin;tacticalapi;grpc;rheinmetall;situational-awareness;developer-tools</PackageTags>
+    <PackageTags>bowire;bowire-plugin;tacticalapi;grpc;situational-awareness;developer-tools</PackageTags>
     <IsPackable>true</IsPackable>
   </PropertyGroup>
 
@@ -40,7 +40,7 @@
     The bindings are derivative of the .proto schema but the .proto source
     itself never lands in our source tree or our NuGet package.
 
-    The pin is a git ref: a release tag once Rheinmetall cuts one, a
+    The pin is a git ref: a release tag once upstream cuts one, a
     commit SHA until then (as of 2026-09-14 upstream has commits and no
     tags). raw.githubusercontent.com resolves either, so moving to a tag
     is a one-line edit here — nothing else names the ref. The weekly

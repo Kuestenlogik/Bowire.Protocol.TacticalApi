@@ -77,7 +77,7 @@ builder.Services.AddBowireCatalogue(builder.Configuration);
 
 var app = builder.Build();
 
-// gRPC-Web on the HTTP/1.1 port, next to the workbench. Rheinmetall's TacNet
+// gRPC-Web on the HTTP/1.1 port, next to the workbench. The reference server
 // splits the same way — native gRPC on one port, gRPC-Web on another — because
 // gRPC-Web is what survives a proxy that will not carry h2c, and browsers
 // cannot speak cleartext HTTP/2 at all. With this the sample exercises both

@@ -227,7 +227,7 @@ public sealed class TacticalApiMockEmitterE2ETests
     [Fact]
     public async Task StartAsync_ReplaysOverGrpcWeb_WhenTheRecordingWasCapturedThatWay()
     {
-        // A recording captured against TacNet's :4268 carries useGrpcWeb in
+        // A recording captured against the reference server's :4268 carries useGrpcWeb in
         // its metadata. The emitter used to open a bare channel regardless,
         // so every step failed on the HTTP/1.1 port before reaching a
         // service. The write landing on the web-only port proves the

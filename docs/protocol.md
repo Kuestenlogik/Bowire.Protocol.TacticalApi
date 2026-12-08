@@ -1,6 +1,6 @@
 ---
 title: TacticalAPI
-summary: 'TacticalAPI is a Bowire sibling plugin that wraps Rheinmetall''s situational-awareness gRPC interface with a bundled schema so the service tree renders even without Server Reflection. Discovery and typed invoke for Situation, OwnPose and BlueForceTracking, a server-streaming pump per service, mTLS via the shared __bowireMtls__ marker, IBowireMockEmitter for recording replay.'
+summary: 'TacticalAPI is a Bowire sibling plugin that wraps the TacticalAPI situational-awareness gRPC interface with a bundled schema so the service tree renders even without Server Reflection. Discovery and typed invoke for Situation, OwnPose and BlueForceTracking, a server-streaming pump per service, mTLS via the shared __bowireMtls__ marker, IBowireMockEmitter for recording replay.'
 ---
 
 <!--
@@ -19,7 +19,7 @@ summary: 'TacticalAPI is a Bowire sibling plugin that wraps Rheinmetall''s situa
 
 # TacticalAPI
 
-The TacticalAPI plugin connects Bowire to Rheinmetall's situational-awareness gRPC interface: bundled-schema discovery (no Server Reflection on the target needed), typed unary invoke across `Situation`, `OwnPose` and `BlueForceTracking`, a server-streaming pump per service, URL-scheme normalisation (`tacticalapi@host:port`, `grpc(s)://`, bare `host:port`), and mTLS via the shared `__bowireMtls__` marker alongside the legacy `_bowire:client-cert-pfx` keys.
+The TacticalAPI plugin connects Bowire to the TacticalAPI situational-awareness gRPC interface: bundled-schema discovery (no Server Reflection on the target needed), typed unary invoke across `Situation`, `OwnPose` and `BlueForceTracking`, a server-streaming pump per service, URL-scheme normalisation (`tacticalapi@host:port`, `grpc(s)://`, bare `host:port`), and mTLS via the shared `__bowireMtls__` marker alongside the legacy `_bowire:client-cert-pfx` keys.
 
 The TacticalAPI plugin connects Bowire to [Rheinmetall's **TacticalAPI**](https://github.com/Rheinmetall/tacticalapi) &mdash; a gRPC interface for situational-awareness systems. The plugin ships the upstream service schema bundled with the package, so Bowire can render the service tree against any TacticalAPI server **even when the server does not expose gRPC Server Reflection**.
 
@@ -79,7 +79,7 @@ Every unary result carries its own metadata next to the response body:
 
 | Key | When | Meaning |
 |---|---|---|
-| `_tacticalapi:objectCount` | the response has a repeated field | How many objects it holds &mdash; the summed lengths of `situation_objects`, `blue_forces` and the like. A live TacNet answers `GetSituationObjects` with thousands in one JSON document; the count is there before the workbench tries to render it. |
+| `_tacticalapi:objectCount` | the response has a repeated field | How many objects it holds &mdash; the summed lengths of `situation_objects`, `blue_forces` and the like. A live TacticalAPI server answers `GetSituationObjects` with thousands in one JSON document; the count is there before the workbench tries to render it. |
 | `_tacticalapi:responseBytes` | always on a gRPC-level success | Size of the response on the wire. |
 | `_tacticalapi:errorMessage` | the server refused | The server's own wording &mdash; see [A refused write is not a transport error](#writing-to-tacticalapi). |
 | `_tacticalapi:warning` | certificate validation was off | Which host was dialled with any certificate accepted. |
@@ -108,7 +108,7 @@ not guessable:
 | Field | What to send |
 | --- | --- |
 | `identity` | The object's own id. A fresh UUID when creating a symbol; the existing one when updating it. `string_identity` is the shorter form for low-bandwidth links; `int32_identity` / `int64_identity` are reserved for internal use and must not be used to create objects. |
-| `reporter` | Who generated the change. Use the value Rheinmetall gave you &mdash; **`TacticalAPI`** if you have none. |
+| `reporter` | Who generated the change. Use the value assigned to your system &mdash; **`TacticalAPI`** if you have none. |
 | `reporting_time` | UTC time of the change. Only the most up-to-date information is considered, so use the current time for a real change &mdash; but **keep the previous timestamp when nothing changed**, or you will re-date an unchanged object. |
 
 Two more rules that cost data rather than time when missed:
@@ -135,7 +135,7 @@ treated as success, so older or partial implementations keep working.
 
 ### Two ports: native gRPC and gRPC-Web
 
-TacticalAPI servers commonly expose **two ports**: a native HTTP/2 gRPC endpoint (typically `:4267`) and a gRPC-Web endpoint over HTTP/1.1 (typically `:4268`). Rheinmetall's own reference client defaults to the gRPC-Web one, because it is what survives a proxy or load balancer that will not carry h2c.
+TacticalAPI servers commonly expose **two ports**: a native HTTP/2 gRPC endpoint (typically `:4267`) and a gRPC-Web endpoint over HTTP/1.1 (typically `:4268`). The upstream reference client defaults to the gRPC-Web one, because it is what survives a proxy or load balancer that will not carry h2c.
 
 This plugin speaks both (#67). Native gRPC is the default; switch the wire with either of:
 
@@ -157,7 +157,7 @@ The plugin code, generated bindings package, and documentation are **Apache-2.0*
 - `Grpc.Tools` compiles them into the assembly; **only the generated C# bindings** ship in the NuGet package.
 - The `.proto` source itself never enters the plugin's source tree or its published package.
 
-The pin will move to a released tag once Rheinmetall cuts one. A scheduled GitHub Action in the sibling repo (`.github/workflows/check-upstream-protos.yml`) runs weekly, compares the pinned commit against `Rheinmetall/tacticalapi@main`, and opens a tracking issue when upstream drifts &mdash; so the bump cadence stays visible without manual polling.
+The pin will move to a released tag once upstream cuts one. A scheduled GitHub Action in the sibling repo (`.github/workflows/check-upstream-protos.yml`) runs weekly, compares the pinned commit against `Rheinmetall/tacticalapi@main`, and opens a tracking issue when upstream drifts &mdash; so the bump cadence stays visible without manual polling.
 
 ## Build requirements
 
@@ -177,7 +177,7 @@ Drop the ten upstream `.proto` files (same filenames as on `Rheinmetall/tactical
 
 Rheinmetall ships an [official C# test client](https://github.com/Rheinmetall/tacticalapi/tree/main/testclient/csharp) alongside the proto set. It's a small CLI that exercises every operation on all three services &mdash; `--observesituation` (server-streaming), `--printsituation` (unary polling), `--sendsymbol` (create), `--changesymbolname` (update), `--deletesymbol` (delete), plus `--setownposition` / `--printownposition` / `--observeownposition` on `OwnPose` and `--updateblueforce` / `--printblueforces` / `--observeblueforces` on `BlueForceTracking`. For Bowire users the test client is the fastest way to **populate a server with realistic data** so the workbench has something interesting to render.
 
-End-to-end demo, against either a live TacticalAPI server or the upstream `TacNet` instance:
+End-to-end demo, against either a live TacticalAPI server or the upstream reference instance:
 
 ```bash
 # 1. Build the upstream test client (one-time)

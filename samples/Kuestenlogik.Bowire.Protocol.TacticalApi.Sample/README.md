@@ -150,7 +150,7 @@ fields are in [the protocol page](../../docs/protocol.md#writing-to-tacticalapi)
 
   `identity` is the symbol's own id &mdash; a fresh UUID to create one, the
   existing one to change it. `reporter` is who made the change; use the value
-  Rheinmetall gave you, or `TacticalAPI` if you have none. `reportingTime` is
+  assigned to your system, or `TacticalAPI` if you have none. `reportingTime` is
   the UTC time of the change. All three are marked *Required* in the
   contract, and this server refuses a write missing any of them &mdash; leave
   `reporter` out and the response says so.
@@ -372,7 +372,7 @@ dotnet run --project samples/Kuestenlogik.Bowire.Protocol.TacticalApi.Sample
 
 - **<http://localhost:5191/bowire>** — the embedded workbench, HTTP/1.1.
   The same socket serves the three services as **gRPC-Web**, which is
-  what Rheinmetall's TacNet does on its `:4268` and what their reference
+  what the reference server does on its `:4268` and what their reference
   client dials by default. To reach it from outside, turn on the plugin's
   `useGrpcWeb` setting (Settings → TacticalAPI) and point it here:
 
@@ -381,7 +381,7 @@ dotnet run --project samples/Kuestenlogik.Bowire.Protocol.TacticalApi.Sample
   ```
 
 - **`http://localhost:5192`** — the three gRPC services, cleartext HTTP/2
-  (h2c) — TacNet's `:4267`. Already in the Sources rail of the embedded
+  (h2c) — the reference server's `:4267`. Already in the Sources rail of the embedded
   workbench; from outside:
 
   ```pwsh

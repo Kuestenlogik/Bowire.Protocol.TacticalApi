@@ -252,7 +252,7 @@ internal static class TacticalApiDescriptors
             case "reporter" when IsRequiredByContract(f):
                 notes.Add(
                     "Required: the ID of the reporter that generated the change. "
-                    + "Use the value you get from Rheinmetall — \"TacticalAPI\" if in doubt.");
+                    + "Use the value assigned to your system — \"TacticalAPI\" if in doubt.");
                 break;
             case "reporting_time" when IsRequiredByContract(f):
                 notes.Add(

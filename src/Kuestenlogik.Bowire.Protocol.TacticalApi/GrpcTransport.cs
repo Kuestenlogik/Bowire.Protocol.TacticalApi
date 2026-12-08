@@ -268,7 +268,7 @@ internal static class GrpcTransport
 
             // gRPC-Web rides HTTP/1.1, so the version moves with the handler:
             // Grpc.Net.Client defaults to HTTP/2, and a GrpcWebHandler on an
-            // HTTP/2 request is a combination no TacNet port answers (#67).
+            // HTTP/2 request is a combination no TacticalAPI server port answers (#67).
             if (WantsGrpcWeb(metadata))
             {
                 var webOptions = new GrpcChannelOptions

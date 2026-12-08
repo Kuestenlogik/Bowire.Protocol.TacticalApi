@@ -15,7 +15,7 @@ using Rheinmetall.TacticalApi.V0;
 namespace Kuestenlogik.Bowire.Protocol.TacticalApi.Tests.Integration;
 
 /// <summary>
-/// In-process gRPC server hosting all three Rheinmetall services —
+/// In-process gRPC server hosting all three TacticalAPI services —
 /// <c>Situation</c>, <c>OwnPose</c> and <c>BlueForceTracking</c> — for
 /// the integration suite. The sample server isn't published as a
 /// container image, so the integration tests host equivalent stubs
@@ -59,7 +59,7 @@ public sealed class InProcessTacticalApiServerFixture : IAsyncLifetime
             // InvalidOperationException it throws). 127.0.0.1 + port=0
             // gives us an ephemeral port the OS picks.
             o.Listen(IPAddress.Loopback, 0, lo => lo.Protocols = HttpProtocols.Http2);
-            // The second socket is what TacNet's :4268 is: HTTP/1.1 only,
+            // The second socket is what the reference server's :4268 is: HTTP/1.1 only,
             // so the only gRPC that can reach the services on it is
             // gRPC-Web. Two sockets because a cleartext endpoint cannot
             // negotiate between HTTP/1.1 and h2c — ALPN lives in TLS.

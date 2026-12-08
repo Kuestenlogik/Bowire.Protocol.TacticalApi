@@ -109,7 +109,7 @@ public sealed class GrpcTransportMtlsTests
     [Fact]
     public void SharedMarker_AndGrpcWeb_KeepBothInTheChain()
     {
-        // TacNet's :4268 behind mTLS: the web handler wraps the chain that
+        // The reference server's :4268 behind mTLS: the web handler wraps the chain that
         // owns the certificate, and the certificate is still presented.
         using var rsa = RSA.Create(2048);
         using var cert = SelfSigned(rsa, "CN=tacticalapi-client");

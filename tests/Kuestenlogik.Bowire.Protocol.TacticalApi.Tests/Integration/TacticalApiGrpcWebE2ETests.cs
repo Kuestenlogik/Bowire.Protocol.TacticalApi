@@ -5,7 +5,7 @@ namespace Kuestenlogik.Bowire.Protocol.TacticalApi.Tests.Integration;
 
 /// <summary>
 /// The plugin against a port that speaks gRPC-Web over HTTP/1.1 and
-/// nothing else — TacNet's <c>:4268</c> in miniature (#67).
+/// nothing else — the reference server's <c>:4268</c> in miniature (#67).
 /// </summary>
 /// <remarks>
 /// The unit tests on <c>GrpcTransport</c> prove the options object

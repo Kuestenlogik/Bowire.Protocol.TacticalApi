@@ -14,7 +14,7 @@ using Rheinmetall.TacticalApi.V0;
 namespace Kuestenlogik.Bowire.Protocol.TacticalApi;
 
 /// <summary>
-/// Bowire protocol plugin for Rheinmetall's TacticalAPI — a gRPC interface
+/// Bowire protocol plugin for TacticalAPI — a gRPC interface
 /// for situational-awareness systems. The plugin bundles the upstream
 /// service schema (compiled in at build time from the EPL-2.0 .proto files)
 /// so users get typed discovery + invoke without needing the server to expose
@@ -72,7 +72,7 @@ public sealed class BowireTacticalApiProtocol : IBowireProtocol, IBowireStreamin
             "bool", DefaultAllowSelfSignedCerts),
         new("useGrpcWeb", "Speak gRPC-Web",
             "Send calls as gRPC-Web over HTTP/1.1 instead of native gRPC over HTTP/2. "
-            + "TacticalAPI servers commonly expose both — Rheinmetall's TacNet uses :4267 for native gRPC "
+            + "TacticalAPI servers commonly expose both — the reference server uses :4267 for native gRPC "
             + "and :4268 for gRPC-Web — and gRPC-Web is what survives a proxy that will not carry h2c. "
             + "Off by default.",
             "bool", DefaultUseGrpcWeb),
@@ -143,7 +143,7 @@ public sealed class BowireTacticalApiProtocol : IBowireProtocol, IBowireStreamin
     /// <inheritdoc />
     public string IconSvg =>
         // Generic radar-sweep glyph — three concentric arcs with a sweep
-        // line. Drawn from scratch to avoid lifting Rheinmetall's brand
+        // line. Drawn from scratch to avoid lifting the vendor's brand
         // marks; situational-awareness systems are a broad domain and
         // a radar icon is the universal shorthand for them.
         """<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 12 L20 6"/></svg>""";
@@ -401,7 +401,7 @@ public sealed class BowireTacticalApiProtocol : IBowireProtocol, IBowireStreamin
     /// <summary>
     /// Metadata key carrying how many objects a unary response holds — the
     /// sum of its repeated fields (<c>situation_objects</c>, <c>blue_forces</c>).
-    /// A live TacNet answers <c>GetSituationObjects</c> with thousands, as
+    /// A live TacticalAPI server answers <c>GetSituationObjects</c> with thousands, as
     /// one JSON document; the count lets the workbench decide how to render
     /// before it tries.
     /// </summary>
@@ -426,8 +426,8 @@ public sealed class BowireTacticalApiProtocol : IBowireProtocol, IBowireStreamin
     /// for responses": <c>success</c> plus an optional <c>error_message</c>.
     /// A refusal is an ordinary gRPC success — status OK, a parseable body —
     /// so reading only the transport outcome reports "symbol not found" as a
-    /// green call with the reason buried in the payload (#66). Rheinmetall's
-    /// own reference client treats the header as the outcome and throws on it,
+    /// green call with the reason buried in the payload (#66). The upstream
+    /// reference client treats the header as the outcome and throws on it,
     /// per unary reply and per streamed frame.
     /// </para>
     /// <para>

@@ -97,7 +97,7 @@ public sealed class GrpcTransportTests
     [Fact]
     public void BuildChannelOptions_GrpcWebSetting_SwitchesHandlerAndHttpVersion()
     {
-        // Rheinmetall's TacNet exposes gRPC-Web on its own port and their
+        // The reference server exposes gRPC-Web on its own port and their
         // reference client defaults to it; before #67 this plugin could only
         // speak native gRPC over HTTP/2.
         var opts = GrpcTransport.BuildChannelOptions(new Dictionary<string, string>
